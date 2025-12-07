@@ -17,7 +17,7 @@ import Header from "./components/Header";
 import Problems from "./pages/problems/Problems";
 import Profile from "./pages/profile/Profile";
 import ProblemPage from "./pages/problem/ProblemPage";
-import UploadVideo from "./pages/admin/uploadVideo";
+import UploadVideo from "./pages/admin/UploadVideo";
 import AdminRegister from "./pages/admin/register/AdminRegister";
 import UpdateProfile from "./pages/profile/updateProfile/UpdateProfile";
 import ContestPage from "./pages/Contest/ContestPage";

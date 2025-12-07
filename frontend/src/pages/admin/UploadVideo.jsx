@@ -110,9 +110,14 @@ const UploadVideo = () => {
     try {
       // Step 1: Get upload credentials from backend
       setUploadStage("Getting upload credentials...");
-      const credentialsResponse = await axiosClient.get(`/video/create/${problemId}`);
-      
-      if (!credentialsResponse.data || credentialsResponse.data.success === false) {
+      const credentialsResponse = await axiosClient.get(
+        `/video/create/${problemId}`
+      );
+
+      if (
+        !credentialsResponse.data ||
+        credentialsResponse.data.success === false
+      ) {
         throw new Error("Failed to get upload credentials");
       }
 
@@ -120,7 +125,10 @@ const UploadVideo = () => {
 
       // Step 2: Upload to Cloudinary
       setUploadStage("Uploading video...");
-      const cloudinaryResponse = await uploadToCloudinary(videoFile, uploadParams);
+      const cloudinaryResponse = await uploadToCloudinary(
+        videoFile,
+        uploadParams
+      );
 
       if (!cloudinaryResponse.secure_url) {
         throw new Error("Cloudinary upload failed");
@@ -143,11 +151,10 @@ const UploadVideo = () => {
       } else {
         throw new Error("Failed to save video");
       }
-
     } catch (err) {
       console.error("Upload error:", err);
       setUploadProgress(0);
-      
+
       if (err.response?.status === 401) {
         setError("Unauthorized access");
       } else if (err.response?.status === 404) {
@@ -172,7 +179,6 @@ const UploadVideo = () => {
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-2xl mx-auto px-4">
-        
         {/* Header */}
         <div className="flex items-center space-x-4 mb-8">
           <button
@@ -209,7 +215,6 @@ const UploadVideo = () => {
         {/* Upload Form */}
         <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
           <form onSubmit={handleSubmit} className="space-y-6">
-            
             {/* Video Upload Section */}
             <div className="space-y-4">
               <h2 className="text-lg font-semibold text-gray-800 flex items-center space-x-2">
@@ -229,8 +234,12 @@ const UploadVideo = () => {
                     disabled={uploading}
                   />
                   <Video className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                  <p className="text-gray-600 mb-2">Click to select a video file</p>
-                  <p className="text-sm text-gray-500 mb-4">MP4, MOV, AVI up to 100MB</p>
+                  <p className="text-gray-600 mb-2">
+                    Click to select a video file
+                  </p>
+                  <p className="text-sm text-gray-500 mb-4">
+                    MP4, MOV, AVI up to 100MB
+                  </p>
                   <button
                     type="button"
                     onClick={() => fileInputRef.current?.click()}
@@ -244,7 +253,9 @@ const UploadVideo = () => {
                 // File details area
                 <div className="bg-gray-50 rounded-lg p-4">
                   <div className="flex items-center justify-between mb-4">
-                    <span className="font-semibold text-gray-800">Selected Video</span>
+                    <span className="font-semibold text-gray-800">
+                      Selected Video
+                    </span>
                     <button
                       type="button"
                       onClick={removeVideo}
@@ -265,7 +276,9 @@ const UploadVideo = () => {
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">Size:</span>
-                          <span className="font-medium">{formatFileSize(videoFile.size)}</span>
+                          <span className="font-medium">
+                            {formatFileSize(videoFile.size)}
+                          </span>
                         </div>
                         <div className="flex justify-between">
                           <span className="text-gray-600">Type:</span>
@@ -302,7 +315,9 @@ const UploadVideo = () => {
                   <div>
                     <p className="font-medium text-blue-800">{uploadStage}</p>
                     <p className="text-sm text-blue-700">
-                      {uploadProgress > 0 ? `${uploadProgress}% complete` : "Starting upload..."}
+                      {uploadProgress > 0
+                        ? `${uploadProgress}% complete`
+                        : "Starting upload..."}
                     </p>
                   </div>
                 </div>
