@@ -1,0 +1,6 @@
+@import "tailwindcss";
+@plugin "daisyui";
+
+body, textarea {
+  font-family: 'JetBrains Mono', monospace;
+}
