@@ -1,6 +1,12 @@
-// components/ProblemOfTheDay.js
-import { Crown, RefreshCw, CheckCircle, Clock, Zap, Activity } from "lucide-react";
-import Stopwatch from "./StopWatch";
+import {
+  Crown,
+  RefreshCw,
+  CheckCircle,
+  Clock,
+  Zap,
+  Activity,
+} from "lucide-react";
+import Stopwatch from "./Stopwatch";
 
 const ProblemOfTheDay = ({
   problemOfTheDay,
@@ -37,7 +43,7 @@ const ProblemOfTheDay = ({
             </p>
           </div>
         </div>
-        <Stopwatch/>
+        <Stopwatch />
 
         <div className="flex items-center gap-3">
           {refreshingPotd ? (
@@ -104,22 +110,18 @@ const ProblemOfTheDay = ({
                   </span>
 
                   <div className="flex items-center gap-2 flex-wrap">
-                    {problemOfTheDay.tags
-                      ?.slice(0, 2)
-                      .map((tag, index) => (
-                        <span
-                          key={index}
-                          className="px-2.5 py-1 bg-gray-800 text-gray-300 rounded-lg text-xs border border-gray-700"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    {problemOfTheDay.tags?.slice(0, 2).map((tag, index) => (
+                      <span
+                        key={index}
+                        className="px-2.5 py-1 bg-gray-800 text-gray-300 rounded-lg text-xs border border-gray-700"
+                      >
+                        {tag}
+                      </span>
+                    ))}
                     {problemOfTheDay.tags?.length > 2 && (
                       <div
                         className="tooltip"
-                        data-tip={problemOfTheDay.tags
-                          .slice(2)
-                          .join(", ")}
+                        data-tip={problemOfTheDay.tags.slice(2).join(", ")}
                       >
                         <span className="px-2 py-1 bg-gray-800 text-gray-400 rounded-lg text-xs border border-gray-700">
                           +{problemOfTheDay.tags.length - 2}
